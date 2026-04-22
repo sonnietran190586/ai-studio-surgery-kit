@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "generated": "2026-04-22T19:41:45.622Z",
+  "files": {
+    "src/cli.ts": {
+      "imports": [
+        {
+          "specifier": "fs-extra",
+          "resolvedPath": "/app/applet/node_modules/@types/fs-extra/index.d.ts",
+          "named": [],
+          "default": "fs",
+          "from": "fs-extra",
+          "names": [],
+          "internal": true
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "named": [],
+          "default": "path",
+          "from": "path",
+          "names": [],
+          "internal": false
+        },
+        {
+          "specifier": "url",
+          "resolvedPath": null,
+          "named": [
+            "fileURLToPath"
+          ],
+          "default": null,
+          "from": "url",
+          "names": [
+            "fileURLToPath"
+          ],
+          "internal": false
+        },
+        {
+          "specifier": "child_process",
+          "resolvedPath": null,
+          "named": [
+            "execSync"
+          ],
+          "default": null,
+          "from": "child_process",
+          "names": [
+            "execSync"
+          ],
+          "internal": false
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "init",
+          "exported": false,
+          "async": true,
+          "params": [],
+          "returns": "typeof init",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "variable",
+          "name": "__filename",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "__dirname",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "PACKAGE_ROOT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "TARGET_ROOT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "command",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        }
+      ]
+    },
+    "src/index.ts": {
+      "imports": [],
+      "symbols": []
+    },
+    "scripts/ast_repo_map.js": {
+      "imports": [],
+      "symbols": []
+    },
+    "scripts/ast-executor.ts": {
+      "imports": [
+        {
+          "specifier": "ts-morph",
+          "resolvedPath": "/app/applet/node_modules/ts-morph/lib/ts-morph.d.ts",
+          "named": [
+            "Project",
+            "SyntaxKind",
+            "SourceFile",
+            "Node",
+            "FunctionLikeDeclaration",
+            "InterfaceDeclaration",
+            "VariableDeclaration"
+          ],
+          "default": null,
+          "from": "ts-morph",
+          "names": [
+            "Project",
+            "SyntaxKind",
+            "SourceFile",
+            "Node",
+            "FunctionLikeDeclaration",
+            "InterfaceDeclaration",
+            "VariableDeclaration"
+          ],
+          "internal": true
+        },
+        {
+          "specifier": "zod",
+          "resolvedPath": "/app/applet/node_modules/zod/index.d.cts",
+          "named": [
+            "z"
+          ],
+          "default": null,
+          "from": "zod",
+          "names": [
+            "z"
+          ],
+          "internal": true
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "named": [],
+          "default": "path",
+          "from": "path",
+          "names": [],
+          "internal": false
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "normalizeModulePath",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "mod",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof normalizeModulePath",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "fuzzyReplace",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "source",
+              "type": "string"
+            },
+            {
+              "name": "search",
+              "type": "string"
+            },
+            {
+              "name": "replace",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof fuzzyReplace",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "resolveTargetNodeDeep",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "sourceFile",
+              "type": "SourceFile"
+            },
+            {
+              "name": "targetSymbol",
+              "type": "string"
+            },
+            {
+              "name": "targetKind",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof resolveTargetNodeDeep",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "executeASTInstructions",
+          "exported": true,
+          "async": true,
+          "params": [
+            {
+              "name": "instructions",
+              "type": "ASTInstruction[]"
+            },
+            {
+              "name": "options",
+              "type": "{ dryRun: boolean; continueOnError: boolean; }"
+            }
+          ],
+          "returns": "typeof executeASTInstructions",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "type",
+          "name": "ASTInstruction",
+          "exported": true,
+          "definition": "z.infer<typeof InstructionSchema>"
+        },
+        {
+          "kind": "variable",
+          "name": "InstructionSchema",
+          "exported": false,
+          "type": "z.ZodDiscriminatedUnion<[z.ZodObject<{ action: z.ZodLiteral<\"ADD_IMPORT\">; targetFile: z.ZodString; module: z.ZodString; importKind: z.ZodOptional<z.ZodEnum<{ value: \"value\"; type: \"type\"; }>>; defaultImport: z.ZodOptional<z.ZodString>; namedImports: z.ZodOptional<z.ZodArray<z.ZodString>>; }, z.core.$strip>, z.ZodObject<{ action: z.ZodLiteral<\"DELETE_NODE\">; targetFile: z.ZodString; targetSymbol: z.ZodString; }, z.core.$strip>, z.ZodObject<{ action: z.ZodLiteral<\"UPDATE_FUNCTION_BODY\">; targetFile: z.ZodString; targetSymbol: z.ZodString; targetKind: z.ZodEnum<{ functionDeclaration: \"functionDeclaration\"; arrowFunction: \"arrowFunction\"; classMethod: \"classMethod\"; }>; isAsync: z.ZodOptional<z.ZodBoolean>; replacementCode: z.ZodString; }, z.core.$strip>, z.ZodObject<{ action: z.ZodLiteral<\"UPSERT_VARIABLE\">; targetFile: z.ZodString; variableName: z.ZodString; declarationKind: z.ZodEnum<{ const: \"const\"; let: \"let\"; var: \"var\"; }>; initializerCode: z.ZodString; typeAnnotation: z.ZodOptional<z.ZodString>; insertPosition: z.ZodOptional<z.ZodEnum<{ beforeSymbol: \"beforeSymbol\"; afterSymbol: \"afterSymbol\"; topOfFile: \"topOfFile\"; bottomOfFile: \"bottomOfFile\"; }>>; relativeSymbol: z.ZodOptional<z.ZodString>; }, z.core.$strip>, z.ZodObject<{ action: z.ZodLiteral<\"UPSERT_INTERFACE_PROPERTY\">; targetFile: z.ZodString; targetInterface: z.ZodString; property: z.ZodString; propertyType: z.ZodString; optional: z.ZodOptional<z.ZodBoolean>; }, z.core.$strip>, z.ZodObject<{ action: z.ZodLiteral<\"REPLACE_TEXT_IN_NODE\">; targetFile: z.ZodString; targetSymbol: z.ZodString; targetKind: z.ZodEnum<{ functionDeclaration: \"functionDeclaration\"; arrowFunction: \"arrowFunction\"; classMethod: \"classMethod\"; variableStatement: \"variableStatement\"; general: \"general\"; }>; searchString: z.ZodString; replaceString: z.ZodString; }, z.core.$strip>], \"action\">",
+          "doc": null
+        }
+      ]
+    },
+    "scripts/dsl-translator.ts": {
+      "imports": [
+        {
+          "specifier": "./ast-executor",
+          "resolvedPath": "/app/applet/scripts/ast-executor.ts",
+          "named": [
+            "ASTInstruction"
+          ],
+          "default": null,
+          "from": "./ast-executor",
+          "names": [
+            "ASTInstruction"
+          ],
+          "internal": true
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "translateDSL",
+          "exported": true,
+          "async": false,
+          "params": [
+            {
+              "name": "rawLog",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof translateDSL",
+          "doc": "DSL Translator (v1.0)",
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "parseCommand",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "targetFile",
+              "type": "string"
+            },
+            {
+              "name": "rawCmd",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof parseCommand",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "parseParams",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "str",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof parseParams",
+          "doc": null,
+          "decorators": []
+        }
+      ]
+    },
+    "scripts/extract-raw.ts": {
+      "imports": [
+        {
+          "specifier": "ts-morph",
+          "resolvedPath": "/app/applet/node_modules/ts-morph/lib/ts-morph.d.ts",
+          "named": [
+            "Project",
+            "Node"
+          ],
+          "default": null,
+          "from": "ts-morph",
+          "names": [
+            "Project",
+            "Node"
+          ],
+          "internal": true
+        },
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "named": [],
+          "default": null,
+          "from": "fs",
+          "names": [],
+          "internal": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "named": [],
+          "default": null,
+          "from": "path",
+          "names": [],
+          "internal": false
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "safeType",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "node",
+              "type": "Node"
+            }
+          ],
+          "returns": "typeof safeType",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "extractDecoratorsRaw",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "node",
+              "type": "Node"
+            }
+          ],
+          "returns": "typeof extractDecoratorsRaw",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "variable",
+          "name": "ROOT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "OUT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "project",
+          "exported": false,
+          "type": "Project",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "rawFiles",
+          "exported": false,
+          "type": "Record<string, any>",
+          "doc": null
+        }
+      ]
+    },
+    "scripts/main-surgery.ts": {
+      "imports": [
+        {
+          "specifier": "./dsl-translator",
+          "resolvedPath": "/app/applet/scripts/dsl-translator.ts",
+          "named": [
+            "translateDSL"
+          ],
+          "default": null,
+          "from": "./dsl-translator",
+          "names": [
+            "translateDSL"
+          ],
+          "internal": true
+        },
+        {
+          "specifier": "./ast-executor",
+          "resolvedPath": "/app/applet/scripts/ast-executor.ts",
+          "named": [
+            "executeASTInstructions"
+          ],
+          "default": null,
+          "from": "./ast-executor",
+          "names": [
+            "executeASTInstructions"
+          ],
+          "internal": true
+        },
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "named": [],
+          "default": "fs",
+          "from": "fs",
+          "names": [],
+          "internal": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "named": [],
+          "default": "path",
+          "from": "path",
+          "names": [],
+          "internal": false
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "main",
+          "exported": false,
+          "async": true,
+          "params": [],
+          "returns": "typeof main",
+          "doc": "Main Entry Point for AI Studio Surgery",
+          "decorators": []
+        }
+      ]
+    },
+    "scripts/transform-to-repo-map-md.ts": {
+      "imports": [
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "named": [],
+          "default": null,
+          "from": "fs",
+          "names": [],
+          "internal": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "named": [],
+          "default": null,
+          "from": "path",
+          "names": [],
+          "internal": false
+        }
+      ],
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "findCycles",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "node",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof findCycles",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "normalizePath",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "p",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof normalizePath",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "analyzeCycleAndSuggest",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "cycle",
+              "type": "string[]"
+            }
+          ],
+          "returns": "typeof analyzeCycleAndSuggest",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "parseDecoratorContext",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "decorators",
+              "type": "any[]"
+            }
+          ],
+          "returns": "typeof parseDecoratorContext",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "function",
+          "name": "cleanType",
+          "exported": false,
+          "async": false,
+          "params": [
+            {
+              "name": "t",
+              "type": "string"
+            }
+          ],
+          "returns": "typeof cleanType",
+          "doc": null,
+          "decorators": []
+        },
+        {
+          "kind": "variable",
+          "name": "ROOT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "RAW",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "DOC_DIR",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "OUT",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "raw",
+          "exported": false,
+          "type": "any",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "rawFiles",
+          "exported": false,
+          "type": "Record<string, any>",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "graph",
+          "exported": false,
+          "type": "Record<string, Set<string>>",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "allFiles",
+          "exported": false,
+          "type": "string[]",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "cycles",
+          "exported": false,
+          "type": "string[][]",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "state",
+          "exported": false,
+          "type": "Map<string, number>",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "dfsPath",
+          "exported": false,
+          "type": "string[]",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "uniqueCycles",
+          "exported": false,
+          "type": "Set<string>",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "normalizedCycles",
+          "exported": false,
+          "type": "string[][]",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "groupedFiles",
+          "exported": false,
+          "type": "Record<string, any[]>",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "md",
+          "exported": false,
+          "type": "string",
+          "doc": null
+        },
+        {
+          "kind": "variable",
+          "name": "sortedDirs",
+          "exported": false,
+          "type": "string[]",
+          "doc": null
+        }
+      ]
+    }
+  }
+}

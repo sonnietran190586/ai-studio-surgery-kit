@@ -1,0 +1,6 @@
+{
+  "name": "AI Studio Surgery Kit",
+  "description": "Bộ công cụ tối ưu hóa workflow cho AI Studio Build: Phẫu thuật code qua AST và quản lý Repo Map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

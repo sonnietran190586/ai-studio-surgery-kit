@@ -1,0 +1,37 @@
+{
+  "name": "ai-studio-surgery-kit",
+  "version": "1.0.0",
+  "description": "Professional AST-based surgical code editing toolkit for AI Studio Build.",
+  "author": "Sonnie Tran",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ai-surgery-kit": "src/cli-runner.js"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "instructions",
+    "AGENTS.md",
+    "GEMINI.md",
+    "README.md"
+  ],
+  "scripts": {
+    "gen:repo-map": "tsx scripts/extract-raw.ts && tsx scripts/transform-to-repo-map-md.ts",
+    "surgery": "tsx scripts/main-surgery.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.29.0",
+    "dotenv": "^17.2.3",
+    "fs-extra": "^11.3.4",
+    "ts-morph": "^28.0.0",
+    "tsx": "^4.21.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.2"
+  }
+}

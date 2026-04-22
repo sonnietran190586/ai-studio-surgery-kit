@@ -1,0 +1,9 @@
+node_modules
+dist
+Document
+raw_project_data.json
+surgery_error_report.txt
+surgery_plan.log
+.env
+.DS_Store
+package-lock.json
